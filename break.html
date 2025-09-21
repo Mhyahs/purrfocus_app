@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Break Time - Pomodoro Timer</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    
+    #title {
+      font-size: 24px;
+      font-weight: 300;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    
+    #timer {
+      font-size: 72px;
+      font-weight: bold;
+      margin: 40px 0;
+      letter-spacing: -2px;
+    }
+    
+    .cat-container {
+      position: relative;
+      margin: 20px 0;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .cat {
+      font-size: 80px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      animation: relax 3s ease-in-out infinite;
+    }
+    
+    .cat:hover {
+      transform: scale(1.1);
+    }
+    
+    .cat.celebrating {
+      animation: celebrate 1s ease-in-out infinite;
+    }
+    
+    @keyframes relax {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(1deg); }
+    }
+    
+    @keyframes celebrate {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.1) rotate(-5deg); }
+      50% { transform: scale(1.2) rotate(0deg); }
+      75% { transform: scale(1.1) rotate(5deg); }
+    }
+    
+    .cat-message {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      white-space: nowrap;
+      backdrop-filter: blur(10px);
+    }
+    
+    .cat-message.show {
+      opacity: 1;
+    }
+    
+    .button-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 200px;
+    }
+    
+    button {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      padding: 16px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      backdrop-filter: blur(10px);
+    }
+    
+    button:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+    
+    button:active {
+      background-color: rgba(255, 255, 255, 0.4);
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    .break-suggestions {
+      margin-top: 30px;
+      text-align: center;
+      max-width: 400px;
+    }
+    
+    .break-suggestions h3 {
+      margin-bottom: 15px;
+      font-size: 18px;
+      opacity: 0.9;
+    }
+    
+    .suggestion {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 10px 15px;
+      margin: 8px 0;
+      border-radius: 20px;
+      font-size: 14px;
+      backdrop-filter: blur(5px);
+    }
+    
+    /* Responsive Design - Mobile First */
+    @media (max-width: 768px) {
+      body {
+        padding: 15px;
+      }
+      
+      #title {
+        font-size: 20px;
+        margin-bottom: 15px;
+      }
+      
+      #timer {
+        font-size: 48px;
+        margin: 30px 0;
+      }
+      
+      .cat {
+        font-size: 60px;
+      }
+      
+      .cat-container {
+        height: 100px;
+        margin: 15px 0;
+      }
+      
+      .button-container {
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      button {
+        padding: 14px 20px;
+        font-size: 16px;
+      }
+      
+      .cat-message {
+        font-size: 12px;
+        padding: 6px 12px;
+        bottom: -25px;
+      }
+      
+      .break-suggestions {
+        margin-top: 20px;
+        max-width: 350px;
+      }
+      
+      .break-suggestions h3 {
+        font-size: 16px;
+      }
+      
+      .suggestion {
+        font-size: 12px;
+        padding: 8px 12px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+      
+      #title {
+        font-size: 18px;
+      }
+      
+      #timer {
+        font-size: 36px;
+        margin: 20px 0;
+      }
+      
+      .cat {
+        font-size: 50px;
+      }
+      
+      .cat-container {
+        height: 80px;
+        margin: 10px 0;
+      }
+      
+      button {
+        padding: 12px 18px;
+        font-size: 14px;
+      }
+      
+      .break-suggestions {
+        margin-top: 15px;
+        max-width: 300px;
+      }
+      
+      .break-suggestions h3 {
+        font-size: 14px;
+      }
+      
+      .suggestion {
+        font-size: 11px;
+        padding: 6px 10px;
+      }
+    }
+    
+    /* Landscape orientation for mobile */
+    @media (max-height: 500px) and (orientation: landscape) {
+      body {
+        padding: 10px;
+      }
+      
+      #timer {
+        font-size: 40px;
+        margin: 15px 0;
+      }
+      
+      .cat {
+        font-size: 40px;
+      }
+      
+      .cat-container {
+        height: 60px;
+        margin: 10px 0;
+      }
+      
+      .break-suggestions {
+        display: none; /* Hide suggestions in landscape to save space */
+      }
+    }
+  </style>
+</head>
+<body>
+  <h2 id="title">break time</h2>
+  <h1 id="timer">05:00</h1>
+  
+  <div class="cat-container">
+    <div class="cat" id="cat">😴</div>
+    <div class="cat-message" id="catMessage">Time to relax! You earned this break! 🎉</div>
+  </div>
+  
+  <div class="button-container">
+    <button id="start">Start Break</button>
+    <button id="pause" class="hidden">Pause</button>
+    <button id="resume" class="hidden">Resume</button>
+    <button id="reset" class="hidden">Reset</button>
+    <button id="backToFocus">Back to Focus</button>
+  </div>
+  
+  <div class="break-suggestions">
+    <h3>Break Ideas:</h3>
+    <div class="suggestion">☕ Get a cup of coffee or tea</div>
+    <div class="suggestion">🚶 Take a short walk</div>
+    <div class="suggestion">🧘 Do some deep breathing</div>
+    <div class="suggestion">👀 Look away from your screen</div>
+    <div class="suggestion">💧 Drink some water</div>
+  </div>
+  
+  <script src="break.js"></script>
+</body>
+</html>
